@@ -1,0 +1,27 @@
+Capturas del módulo.
+
+Este directorio existe para las imágenes de la portada del repositorio y de la
+página de la tienda de Odoo. Los ficheros PNG los añade el autor: el módulo
+funciona sin ellos.
+
+Qué hace falta, y desde dónde:
+
+  captura-bloqueo.png   La portada. TPV con una línea ya enviada a cocina,
+                        pulsando dos veces la tecla de borrar: se ve el aviso
+                        "Esta línea ya se ha pedido..." y la línea intacta.
+                        El aviso dura unos segundos: hay que capturar rápido.
+
+  captura-pin.png       La ventana "PIN de <responsable>" tras pulsar
+                        "Autorizar borrado".
+
+  captura-motivo.png    La ventana "Motivo" con los cinco motivos de borrado,
+                        que sale DESPUÉS del PIN.
+
+  captura-invitar.png   Una línea invitada: etiqueta verde con el motivo y el
+                        importe en "Gratuito".
+
+  captura-informe.png   Backend: Punto de Venta > Control de TPV > Líneas
+                        borradas, en vista de tabla dinámica agrupada por
+                        motivo.
+
+  icon.png              128x128, PNG de verdad. Es el icono de la tienda.

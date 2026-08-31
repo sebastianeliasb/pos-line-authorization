@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="borrado_log_view_tree" model="ir.ui.view">
+        <field name="name">pos.line.authorization.borrado.log.tree</field>
+        <field name="model">pos.line.authorization.borrado.log</field>
+        <field name="arch" type="xml">
+            <tree string="Líneas borradas" create="false" edit="false"
+                  decoration-muted="not importe_fiable">
+                <field name="fecha"/>
+                <field name="config_id"/>
+                <field name="mesa" optional="show"/>
+                <field name="product_name"/>
+                <field name="qty" sum="Cantidad"/>
+                <field name="importe" sum="Importe borrado"/>
+                <field name="empleado_id"/>
+                <field name="autorizado_por_id"/>
+                <field name="motivo_id" optional="show"/>
+                <field name="importe_fiable" optional="hide"/>
+                <field name="pos_order_id" optional="hide"/>
+                <field name="session_id" optional="hide"/>
+                <field name="pla_uid" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="borrado_log_view_search" model="ir.ui.view">
+        <field name="name">pos.line.authorization.borrado.log.search</field>
+        <field name="model">pos.line.authorization.borrado.log</field>
+        <field name="arch" type="xml">
+            <search string="Líneas borradas">
+                <field name="product_name"/>
+                <field name="empleado_id"/>
+                <field name="autorizado_por_id"/>
+                <field name="config_id"/>
+                <field name="mesa"/>
+                <filter name="pla_hoy" string="Hoy"
+                        domain="[('fecha','&gt;=', context_today().strftime('%Y-%m-%d 00:00:00'))]"/>
+                <separator/>
+                <filter name="pla_fiable" string="Importe fiable"
+                        domain="[('importe_fiable', '=', True)]"/>
+                <filter name="pla_no_fiable" string="Importe NO fiable (versiones antiguas)"
+                        domain="[('importe_fiable', '=', False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="pla_g_fiable" string="Fiabilidad del importe"
+                            context="{'group_by': 'importe_fiable'}"/>
+                    <filter name="pla_g_motivo" string="Motivo"
+                            context="{'group_by':'motivo_id'}"/>
+                    <filter name="pla_g_empleado" string="Lo borró"
+                            context="{'group_by':'empleado_id'}"/>
+                    <filter name="pla_g_autoriza" string="Lo autorizó"
+                            context="{'group_by':'autorizado_por_id'}"/>
+                    <filter name="pla_g_producto" string="Producto"
+                            context="{'group_by':'product_id'}"/>
+                    <filter name="pla_g_tpv" string="TPV"
+                            context="{'group_by':'config_id'}"/>
+                    <filter name="pla_g_sesion" string="Sesión"
+                            context="{'group_by':'session_id'}"/>
+                    <filter name="pla_g_fecha" string="Fecha"
+                            context="{'group_by':'fecha:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!--
+        El informe. La pregunta que se hace al cuadrar caja no es "que lineas
+        se borraron" sino "por que se esta borrando y por cuanto", asi que la
+        vista de analisis entra agrupada por motivo, y el responsable queda
+        como segundo nivel: se despliega un motivo y se ve quien lo autoriza.
+
+        Los borrados de antes de la v5 no tienen motivo y salen agrupados en
+        "Ninguno". Es correcto: entonces no se preguntaba.
+    -->
+    <record id="borrado_log_view_pivot" model="ir.ui.view">
+        <field name="name">pos.line.authorization.borrado.log.pivot</field>
+        <field name="model">pos.line.authorization.borrado.log</field>
+        <field name="arch" type="xml">
+            <pivot string="Borrados" sample="1">
+                <field name="motivo_id" type="row"/>
+                <field name="autorizado_por_id" type="row"/>
+                <field name="fecha" interval="month" type="col"/>
+                <field name="importe" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="borrado_log_view_graph" model="ir.ui.view">
+        <field name="name">pos.line.authorization.borrado.log.graph</field>
+        <field name="model">pos.line.authorization.borrado.log</field>
+        <field name="arch" type="xml">
+            <graph string="Borrados" type="bar" sample="1">
+                <field name="motivo_id"/>
+                <field name="importe" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="borrado_log_action" model="ir.actions.act_window">
+        <field name="name">Líneas borradas en el TPV</field>
+        <field name="res_model">pos.line.authorization.borrado.log</field>
+        <field name="view_mode">tree,pivot,graph</field>
+        <field name="search_view_id" ref="borrado_log_view_search"/>
+        <!--
+            Entra filtrando las fiables. El informe suma dinero, y hasta la
+            17.0.7.0.0 se guardaron cifras mal (ver la migracion de esa
+            version): mezclarlas con las buenas da un total que no significa
+            nada. El filtro se ve en la barra de busqueda y se puede quitar,
+            que es la diferencia entre ocultar datos y avisar de ellos.
+        -->
+        <field name="context">{'search_default_pla_fiable': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Todavía no se ha registrado ningún borrado
+            </p>
+            <p>
+                Aquí aparecen las líneas que se han borrado del TPV con
+                autorización de un responsable. Recuerda que solo se registran
+                los borrados de los TPV que tengan activada la opción, y que
+                un pedido que se cancela entero sin llegar a cobrarse no deja
+                registro.
+            </p>
+        </field>
+    </record>
+
+</odoo>

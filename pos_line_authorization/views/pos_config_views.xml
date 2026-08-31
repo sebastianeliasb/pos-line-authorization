@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Se usa una vista propia sobre pos.config en lugar de heredar la página
+        de Ajustes del TPV a propósito.
+
+        Heredar res_config_settings obliga a colgarse de un xpath concreto de
+        esa página, y esa página es justo la que más suelen tocar los
+        verticales. Con vista propia el módulo instala igual en cualquier
+        entorno, sin depender de dónde tengan sus bloques.
+    -->
+
+    <record id="config_view_form" model="ir.ui.view">
+        <field name="name">pos.config.form.pla.borrado</field>
+        <field name="model">pos.config</field>
+        <field name="arch" type="xml">
+            <form string="Control de TPV">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="TPV"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <div class="alert alert-info" role="status">
+                        <p class="mb-1">
+                            <strong>Los tres controles actúan igual y en el
+                            mismo momento:</strong> mientras se monta la
+                            comanda no molestan; en cuanto la línea ha salido a
+                            cocina (botón «Order»), exigen que un responsable
+                            autorice con su PIN.
+                        </p>
+                        <p class="mb-0">
+                            Empieza activando <strong>solo el primero</strong>.
+                            Ver la nota del final sobre por qué.
+                        </p>
+                    </div>
+
+                    <group>
+                        <group string="1 · Borrar líneas">
+                            <field name="pla_pin_borrar_linea"/>
+                        </group>
+                        <group string="2 · Precio y descuento">
+                            <field name="pla_pin_precio"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="3 · Invitar">
+                            <field name="pla_invitar_activo"/>
+                            <field name="pla_invitar_motivo_obligatorio"
+                                   invisible="not pla_invitar_activo"/>
+                        </group>
+                        <group string="Común a los tres">
+                            <field name="pla_autorizacion_segundos"/>
+                            <field name="pla_pin_motivo"/>
+                            <field name="pla_traza"/>
+                        </group>
+                    </group>
+
+                    <group string="Quién puede autorizar">
+                        <field name="pla_pin_empleado_ids"
+                               widget="many2many_tags"
+                               options="{'no_create': True}"
+                               nolabel="1"/>
+                    </group>
+
+                    <div class="alert alert-warning" role="alert">
+                        <p class="mb-1">
+                            <strong>Cuidado con pedir PIN de más.</strong>
+                            Si en un servicio normal el responsable tiene que
+                            teclear su PIN cada pocos minutos, acabará
+                            dándoselo al camarero para no estar yendo y
+                            viniendo. Ese día el control deja de existir, y
+                            además nadie se entera de que ha dejado de existir.
+                        </p>
+                        <p class="mb-0">
+                            Activa el borrado, deja pasar unos servicios, y
+                            mira cuántas autorizaciones han hecho falta. Amplía
+                            solo si el problema que querías resolver sigue ahí.
+                        </p>
+                    </div>
+
+                    <div class="alert alert-danger" role="alert">
+                        <p class="mb-0">
+                            <strong>Esto no es una medida de seguridad.</strong>
+                            El PIN viaja al navegador cifrado con SHA-1 sin sal
+                            y el rol del empleado viaja a su lado: cualquiera
+                            con la consola del navegador abierta se lo salta.
+                            Sirve para que nadie haga estas cosas por descuido
+                            y para dejar constancia de quién autorizó qué, no
+                            para impedírselo a quien quiera hacerlo.
+                        </p>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="config_view_tree" model="ir.ui.view">
+        <field name="name">pos.config.tree.pla.borrado</field>
+        <field name="model">pos.config</field>
+        <field name="arch" type="xml">
+            <tree string="Control de TPV" create="false" delete="false">
+                <field name="name"/>
+                <field name="pla_pin_borrar_linea" string="Borrado" widget="boolean_toggle"/>
+                <field name="pla_pin_precio" string="Precio" widget="boolean_toggle"/>
+                <field name="pla_invitar_activo" string="Invitar" widget="boolean_toggle"/>
+                <field name="pla_autorizacion_segundos" string="Validez (s)"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="config_action" model="ir.actions.act_window">
+        <field name="name">Control de TPV</field>
+        <field name="res_model">pos.config</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'create': False, 'delete': False}</field>
+    </record>
+
+    <record id="config_action_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="config_view_tree"/>
+        <field name="act_window_id" ref="config_action"/>
+    </record>
+
+    <record id="config_action_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="config_view_form"/>
+        <field name="act_window_id" ref="config_action"/>
+    </record>
+
+</odoo>

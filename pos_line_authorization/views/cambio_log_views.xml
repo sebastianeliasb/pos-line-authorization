@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="cambio_log_view_tree" model="ir.ui.view">
+        <field name="name">pos.line.authorization.cambio.log.tree</field>
+        <field name="model">pos.line.authorization.cambio.log</field>
+        <field name="arch" type="xml">
+            <tree string="Cambios de precio y descuento" create="false" edit="false"
+                  decoration-muted="not importe_fiable">
+                <field name="fecha"/>
+                <field name="config_id"/>
+                <field name="mesa" optional="show"/>
+                <field name="tipo"/>
+                <field name="product_name"/>
+                <field name="qty" optional="hide"/>
+                <field name="valor_anterior"/>
+                <field name="valor_nuevo"/>
+                <field name="impacto" sum="Impacto en el ticket"/>
+                <field name="empleado_id"/>
+                <field name="autorizado_por_id"/>
+                <field name="motivo_id" optional="show"/>
+                <field name="importe_fiable" optional="hide"/>
+                <field name="pos_order_id" optional="hide"/>
+                <field name="pla_uid" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="cambio_log_view_search" model="ir.ui.view">
+        <field name="name">pos.line.authorization.cambio.log.search</field>
+        <field name="model">pos.line.authorization.cambio.log</field>
+        <field name="arch" type="xml">
+            <search string="Cambios de precio y descuento">
+                <field name="product_name"/>
+                <field name="autorizado_por_id"/>
+                <field name="empleado_id"/>
+                <field name="config_id"/>
+                <filter name="pla_precio" string="Solo precios"
+                        domain="[('tipo','=','precio')]"/>
+                <filter name="pla_descuento" string="Solo descuentos"
+                        domain="[('tipo','=','descuento')]"/>
+                <separator/>
+                <filter name="pla_hoy" string="Hoy"
+                        domain="[('fecha','&gt;=', context_today().strftime('%Y-%m-%d 00:00:00'))]"/>
+                <separator/>
+                <filter name="pla_fiable" string="Importe fiable"
+                        domain="[('importe_fiable', '=', True)]"/>
+                <filter name="pla_no_fiable" string="Importe NO fiable (versiones antiguas)"
+                        domain="[('importe_fiable', '=', False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="pla_g_fiable" string="Fiabilidad del importe"
+                            context="{'group_by': 'importe_fiable'}"/>
+                    <filter name="pla_g_motivo" string="Motivo"
+                            context="{'group_by':'motivo_id'}"/>
+                    <filter name="pla_g_tipo" string="Qué se cambió"
+                            context="{'group_by':'tipo'}"/>
+                    <filter name="pla_g_autoriza" string="Lo autorizó"
+                            context="{'group_by':'autorizado_por_id'}"/>
+                    <filter name="pla_g_empleado" string="Lo cambió"
+                            context="{'group_by':'empleado_id'}"/>
+                    <filter name="pla_g_producto" string="Producto"
+                            context="{'group_by':'product_id'}"/>
+                    <filter name="pla_g_dia" string="Día"
+                            context="{'group_by':'fecha:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="cambio_log_view_pivot" model="ir.ui.view">
+        <field name="name">pos.line.authorization.cambio.log.pivot</field>
+        <field name="model">pos.line.authorization.cambio.log</field>
+        <field name="arch" type="xml">
+            <pivot string="Cambios por responsable" sample="1">
+                <field name="autorizado_por_id" type="row"/>
+                <field name="tipo" type="col"/>
+                <field name="impacto" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="cambio_log_action" model="ir.actions.act_window">
+        <field name="name">Cambios de precio y descuento</field>
+        <field name="res_model">pos.line.authorization.cambio.log</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="search_view_id" ref="cambio_log_view_search"/>
+        <!--
+            Entra filtrando las fiables. El informe suma dinero, y hasta la
+            17.0.7.0.0 se guardaron cifras mal (ver la migracion de esa
+            version): mezclarlas con las buenas da un total que no significa
+            nada. El filtro se ve en la barra de busqueda y se puede quitar,
+            que es la diferencia entre ocultar datos y avisar de ellos.
+        -->
+        <field name="context">{'search_default_pla_fiable': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Todavía no se ha registrado ningún cambio
+            </p>
+            <p>
+                Aquí aparecen los cambios de precio unitario y de descuento
+                sobre líneas ya enviadas a cocina. Se guarda el valor de antes
+                y el de después: sin el de antes, el dato no dice nada.
+            </p>
+        </field>
+    </record>
+
+</odoo>

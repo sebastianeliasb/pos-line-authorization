@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Catálogo de motivos de partida.
+
+    Los de invitación vienen de la v3 y conservan su id: renombrarlos habría
+    dejado huérfanas las invitaciones ya registradas.
+
+    noupdate="1": son datos que el cliente edita, renombra y archiva. Si se
+    reescribieran en cada actualización del módulo se perderían sus cambios, y
+    los informes de meses pasados cambiarían de nombre por debajo.
+-->
+<odoo noupdate="1">
+
+    <!-- Invitaciones -->
+
+    <record id="pla_motivo_queja" model="pos.line.authorization.motivo">
+        <field name="name">Queja del cliente</field>
+        <field name="categoria">invitacion</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="pla_motivo_error_cocina" model="pos.line.authorization.motivo">
+        <field name="name">Error de cocina</field>
+        <field name="categoria">invitacion</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="pla_motivo_cortesia" model="pos.line.authorization.motivo">
+        <field name="name">Cortesía</field>
+        <field name="categoria">invitacion</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="pla_motivo_personal" model="pos.line.authorization.motivo">
+        <field name="name">Personal</field>
+        <field name="categoria">invitacion</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <!--
+        Borrados. Son los cinco motivos por los que en hostelería desaparece de
+        verdad una línea ya pedida. No se solapan con los de invitación a
+        propósito: si el cliente se lo come y no se le cobra, eso es invitar y
+        tiene su propio botón; borrar es que la línea no debería haber estado.
+
+        "Cambio de última hora" es el cajón de sastre honrado. Sin uno,
+        cualquier motivo acaba usado como cajón de sastre y el informe miente
+        sin que se note.
+    -->
+
+    <record id="pla_motivo_borrado_error_comanda" model="pos.line.authorization.motivo">
+        <field name="name">Error al tomar la comanda</field>
+        <field name="categoria">borrado</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="pla_motivo_borrado_cambio_cliente" model="pos.line.authorization.motivo">
+        <field name="name">El cliente cambia de opinión</field>
+        <field name="categoria">borrado</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="pla_motivo_borrado_sin_existencias" model="pos.line.authorization.motivo">
+        <field name="name">No queda en cocina</field>
+        <field name="categoria">borrado</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="pla_motivo_borrado_mesa_equivocada" model="pos.line.authorization.motivo">
+        <field name="name">Apuntado en la mesa equivocada</field>
+        <field name="categoria">borrado</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="pla_motivo_borrado_otro" model="pos.line.authorization.motivo">
+        <field name="name">Cambio de última hora</field>
+        <field name="categoria">borrado</field>
+        <field name="sequence">90</field>
+    </record>
+
+</odoo>

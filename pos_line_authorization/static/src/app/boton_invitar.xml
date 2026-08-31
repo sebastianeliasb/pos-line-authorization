@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="pos_line_authorization.PlaBotonInvitar">
+        <span class="control-button btn btn-light rounded-0 fw-bolder"
+              t-on-click="() => this.click()">
+            <i class="fa fa-gift me-1" role="img" aria-label="Invitar"/>
+            <span> </span>
+            <span>Invitar</span>
+        </span>
+    </t>
+
+    <!--
+        La marca en el ticket. Se cuelga del nombre del producto en la linea,
+        que es lo primero que se lee, y no del importe: el importe ya sale a
+        cero y eso por si solo no dice POR QUE esta a cero.
+    -->
+    <t t-name="pos_line_authorization.OrderlineInvitada"
+       t-inherit="point_of_sale.Orderline"
+       t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('product-name')]" position="inside">
+            <span t-if="line.pla_invitacion"
+                  class="cs-invitada badge text-bg-success ms-1"
+                  t-att-title="line.pla_invitacion_motivo">
+                <i class="fa fa-gift me-1" role="img" aria-label="Invitado"/>
+                <t t-esc="line.pla_invitacion_motivo or 'Invitado'"/>
+            </span>
+        </xpath>
+    </t>
+
+</templates>

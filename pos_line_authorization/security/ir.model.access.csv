@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+pla_borrado_log_pos_user,pos.line.authorization.borrado.log lectura para usuarios de TPV,model_pos_line_authorization_borrado_log,point_of_sale.group_pos_user,1,0,0,0
+pla_borrado_log_pos_manager,pos.line.authorization.borrado.log lectura para responsables de TPV,model_pos_line_authorization_borrado_log,point_of_sale.group_pos_manager,1,0,0,0
+pla_borrado_log_system,pos.line.authorization.borrado.log administracion,model_pos_line_authorization_borrado_log,base.group_system,1,1,1,1
+pla_cambio_log_pos_user,pos.line.authorization.cambio.log lectura para usuarios de TPV,model_pos_line_authorization_cambio_log,point_of_sale.group_pos_user,1,0,0,0
+pla_cambio_log_pos_manager,pos.line.authorization.cambio.log lectura para responsables de TPV,model_pos_line_authorization_cambio_log,point_of_sale.group_pos_manager,1,0,0,0
+pla_cambio_log_system,pos.line.authorization.cambio.log administracion,model_pos_line_authorization_cambio_log,base.group_system,1,1,1,1
+pla_invitacion_log_pos_user,pos.line.authorization.invitacion.log lectura para usuarios de TPV,model_pos_line_authorization_invitacion_log,point_of_sale.group_pos_user,1,0,0,0
+pla_invitacion_log_pos_manager,pos.line.authorization.invitacion.log lectura para responsables de TPV,model_pos_line_authorization_invitacion_log,point_of_sale.group_pos_manager,1,0,0,0
+pla_invitacion_log_system,pos.line.authorization.invitacion.log administracion,model_pos_line_authorization_invitacion_log,base.group_system,1,1,1,1
+pla_motivo_pos_user,pos.line.authorization.motivo lectura para usuarios de TPV,model_pos_line_authorization_motivo,point_of_sale.group_pos_user,1,0,0,0
+pla_motivo_pos_manager,pos.line.authorization.motivo gestion para responsables de TPV,model_pos_line_authorization_motivo,point_of_sale.group_pos_manager,1,1,1,1
+pla_motivo_system,pos.line.authorization.motivo administracion,model_pos_line_authorization_motivo,base.group_system,1,1,1,1

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Los menús cuelgan de point_of_sale.menu_point_root, que es el xmlid más
+        estable del módulo. Si prefieres que aparezcan dentro de Configuración
+        o de Informes, cambia el parent_id: es lo único que hay que tocar.
+    -->
+
+    <menuitem id="pla_menu_borrado_root"
+              name="Control de TPV"
+              parent="point_of_sale.menu_point_root"
+              sequence="90"
+              groups="point_of_sale.group_pos_manager"/>
+
+    <menuitem id="pla_menu_borrado_config"
+              name="Configuración por TPV"
+              parent="pla_menu_borrado_root"
+              action="config_action"
+              sequence="10"
+              groups="point_of_sale.group_pos_manager"/>
+
+    <menuitem id="pla_menu_borrado_log"
+              name="Líneas borradas"
+              parent="pla_menu_borrado_root"
+              action="borrado_log_action"
+              sequence="20"
+              groups="point_of_sale.group_pos_manager"/>
+
+    <menuitem id="pla_menu_cambio_log"
+              name="Cambios de precio"
+              parent="pla_menu_borrado_root"
+              action="cambio_log_action"
+              sequence="30"
+              groups="point_of_sale.group_pos_manager"/>
+
+    <menuitem id="pla_menu_invitacion_log"
+              name="Invitaciones"
+              parent="pla_menu_borrado_root"
+              action="invitacion_log_action"
+              sequence="40"
+              groups="point_of_sale.group_pos_manager"/>
+
+    <menuitem id="pla_menu_motivo"
+              name="Motivos"
+              parent="pla_menu_borrado_root"
+              action="motivo_action"
+              sequence="50"
+              groups="point_of_sale.group_pos_manager"/>
+
+</odoo>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Lo que se le hizo al pedido, colgado del propio pedido.
+
+        Sin esto los registros existen pero hay que ir a buscarlos a otro menú,
+        y la pregunta que se hace de verdad es al revés: se mira un ticket que
+        no cuadra y se quiere saber qué le pasó.
+    -->
+
+    <record id="pla_view_pos_pos_form_borrados" model="ir.ui.view">
+        <field name="name">pos.order.form.pla.control</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+
+            <!--
+                Odoo 17 exige que todo campo usado en un modifier esté también
+                en la vista. Sin estas líneas invisibles, los invisible="..."
+                de las pestañas rompen la validación de la vista entera.
+            -->
+            <xpath expr="//notebook" position="before">
+                <field name="pla_borrado_count" invisible="1"/>
+                <field name="pla_cambio_count" invisible="1"/>
+                <field name="pla_invitacion_count" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+
+                <page string="Líneas borradas"
+                      name="pla_borrados"
+                      invisible="pla_borrado_count == 0">
+                    <field name="pla_borrado_ids" readonly="1" nolabel="1">
+                        <tree create="false" edit="false" delete="false">
+                            <field name="fecha"/>
+                            <field name="mesa" optional="show"/>
+                            <field name="product_name"/>
+                            <field name="qty" sum="Cantidad"/>
+                            <field name="importe" sum="Importe borrado"/>
+                            <field name="empleado_id"/>
+                            <field name="autorizado_por_id"/>
+                            <field name="motivo_id" optional="show"/>
+                        </tree>
+                    </field>
+                </page>
+
+                <page string="Cambios de precio"
+                      name="pla_cambios"
+                      invisible="pla_cambio_count == 0">
+                    <field name="pla_cambio_ids" readonly="1" nolabel="1">
+                        <tree create="false" edit="false" delete="false">
+                            <field name="fecha"/>
+                            <field name="tipo"/>
+                            <field name="product_name"/>
+                            <field name="valor_anterior"/>
+                            <field name="valor_nuevo"/>
+                            <field name="impacto" sum="Impacto"/>
+                            <field name="empleado_id"/>
+                            <field name="autorizado_por_id"/>
+                        </tree>
+                    </field>
+                </page>
+
+                <page string="Invitaciones"
+                      name="pla_invitaciones"
+                      invisible="pla_invitacion_count == 0">
+                    <field name="pla_invitacion_ids" readonly="1" nolabel="1">
+                        <tree create="false" edit="false" delete="false">
+                            <field name="fecha"/>
+                            <field name="mesa" optional="show"/>
+                            <field name="product_name"/>
+                            <field name="qty" sum="Cantidad"/>
+                            <field name="importe" sum="Importe invitado"/>
+                            <field name="motivo_id"/>
+                            <field name="empleado_id"/>
+                            <field name="autorizado_por_id"/>
+                        </tree>
+                    </field>
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="pla_view_pos_order_tree_borrados" model="ir.ui.view">
+        <field name="name">pos.order.tree.pla.control</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total']" position="after">
+                <field name="pla_borrado_count" string="Borrados" optional="hide"/>
+                <field name="pla_cambio_count" string="Cambios" optional="hide"/>
+                <field name="pla_invitacion_total" string="Invitado" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="pla_view_pos_order_filter_borrados" model="ir.ui.view">
+        <field name="name">pos.order.search.pla.control</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="pla_con_borrados"
+                        string="Con líneas borradas"
+                        domain="[('pla_borrado_count', '>', 0)]"/>
+                <filter name="pla_con_cambios"
+                        string="Con cambios de precio"
+                        domain="[('pla_cambio_count', '>', 0)]"/>
+                <filter name="pla_con_invitaciones"
+                        string="Con invitaciones"
+                        domain="[('pla_invitacion_count', '>', 0)]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

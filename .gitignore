@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Odoo: bases, volcados y registros
+*.log
+*.sql
+*.dump
+*.zip
+backups/
+filestore/
+
+# Editores y sistema operativo
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Nada de credenciales, en ninguna forma
+.env
+*.env
+odoopass.txt
+*password*
+*secret*
