@@ -4,7 +4,7 @@ Tres controles sobre lo que se le puede hacer a una línea del ticket **después
 de mandarla a cocina. En los tres autoriza un responsable con su PIN y queda
 registro en el backend.
 
-`pos_line_authorization` · Odoo 17 · versión 17.0.8.0.0 ·
+`pos_line_authorization` · Odoo 17 · versión 17.0.8.0.1 ·
 [CHANGELOG](CHANGELOG.md) · [por qué está hecho así](ARQUITECTURA.md)
 
 ---

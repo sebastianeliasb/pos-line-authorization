@@ -1,0 +1,174 @@
+<section style="font-family: Roboto, Arial, sans-serif; color:#3c3c3c; line-height:1.6;">
+
+  <div style="background:#714B67; color:#fff; padding:36px 28px; border-radius:6px;">
+    <h1 style="margin:0 0 10px; font-size:30px; color:#fff;">POS Line Authorization</h1>
+    <p style="margin:0; font-size:18px; opacity:.95;">
+      Borrar, cambiar el precio, descontar o invitar una línea <strong>ya enviada
+      a cocina</strong> pide el PIN de un responsable&nbsp;— y queda registrado.
+    </p>
+    <p style="margin:14px 0 0; font-size:14px; opacity:.85;">
+      Odoo 17 &nbsp;·&nbsp; LGPL-3 &nbsp;·&nbsp;
+      <strong>La interfaz del módulo está en español.</strong>
+    </p>
+  </div>
+
+  <!--
+      CAPTURA DE PORTADA. Sustituir este comentario por:
+      <p style="text-align:center; margin:28px 0;">
+        <img src="captura-bloqueo.png" style="max-width:100%; border:1px solid #ddd; border-radius:4px;"/>
+      </p>
+      en cuanto exista el fichero. Formatos admitidos: png, gif, jpeg.
+  -->
+
+  <h2 style="color:#714B67; margin-top:34px;">El problema</h2>
+  <p>
+    En un TPV normal, cuando una línea ya ha salido a cocina, un camarero puede
+    quitarla, cambiarle el precio o ponerle un 100&nbsp;% de descuento, y
+    <strong>no queda constancia en ningún sitio</strong>. Al cerrar caja el
+    importe cuadra, porque cuadra con lo que quedó en el ticket.
+  </p>
+  <p>
+    No hace falta mala fe para que eso sea un problema: basta con que nadie
+    pueda responder «¿por qué este servicio facturó menos de lo que salió de
+    cocina?».
+  </p>
+
+  <h2 style="color:#714B67; margin-top:34px;">Qué hace</h2>
+  <table style="width:100%; border-collapse:collapse; margin-top:12px;">
+    <tr style="background:#f6f6f6;">
+      <th style="text-align:left; padding:10px; border:1px solid #e0e0e0;">Operación</th>
+      <th style="text-align:left; padding:10px; border:1px solid #e0e0e0;">Qué se registra</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #e0e0e0;"><strong>Borrar una línea</strong> o bajarle la cantidad</td>
+      <td style="padding:10px; border:1px solid #e0e0e0;">Qué desapareció, cuánto valía, quién lo hizo y quién lo autorizó</td>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #e0e0e0;"><strong>Cambiar el precio o el descuento</strong></td>
+      <td style="padding:10px; border:1px solid #e0e0e0;">El valor de antes, el de después y el impacto en euros</td>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #e0e0e0;"><strong>Descuento sobre el pedido entero</strong></td>
+      <td style="padding:10px; border:1px solid #e0e0e0;">El porcentaje, el importe y el responsable <em>(con pos_discount instalado)</em></td>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #e0e0e0;"><strong>Invitar una línea</strong></td>
+      <td style="padding:10px; border:1px solid #e0e0e0;">Qué se invitó, por qué motivo y cuánto costaba a precio de carta</td>
+    </tr>
+  </table>
+
+  <p style="margin-top:16px;">
+    Todo va a tres tablas del backend con sus informes, agrupables por motivo,
+    responsable, producto y periodo. Los motivos son de <strong>catálogo</strong>,
+    no texto libre: con texto libre el informe no agrupa por nada.
+  </p>
+
+  <div style="background:#f2f7ff; border-left:4px solid #4a86c8; padding:16px 18px; margin-top:20px;">
+    <strong>Antes de mandar a cocina no interviene.</strong> Mientras se monta
+    la comanda, borrar es corregirse. Pedir un PIN ahí convertiría el módulo en
+    un estorbo y duraría un servicio.
+  </div>
+
+  <h2 style="color:#714B67; margin-top:34px;">Características</h2>
+  <ul>
+    <li>Tres interruptores independientes, <strong>todos desactivados de fábrica</strong>: instalarlo no cambia el comportamiento de ningún TPV.</li>
+    <li>Autoriza cualquier empleado de una lista configurable, con su PIN de <code>pos_hr</code>.</li>
+    <li>Una autorización vale para <strong>una</strong> operación y caduca (60&nbsp;s por defecto, configurable).</li>
+    <li>Motivo opcional de catálogo, preguntado <strong>después</strong> del PIN.</li>
+    <li>Cinco motivos de borrado y cuatro de invitación de partida, pensados para hostelería y editables.</li>
+    <li>Informes en tabla dinámica y gráfico; y las operaciones también visibles desde el propio pedido.</li>
+    <li>Interruptor de traza para diagnosticar por consola, apagado de fábrica.</li>
+    <li>Un intento denegado deja la línea <strong>exactamente</strong> como estaba.</li>
+  </ul>
+
+  <h2 style="color:#714B67; margin-top:34px;">Requisitos</h2>
+  <ul>
+    <li><strong>Odoo 17</strong> (Community o Enterprise).</li>
+    <li><code>point_of_sale</code> y <code>pos_hr</code> — de ahí salen los PIN de empleado.</li>
+    <li>Recomendado <code>pos_restaurant</code> con <strong>impresora de comandas</strong>: sin ella no existe el momento «ya pedido» y los controles se aplican desde la primera línea.</li>
+    <li>«Multiempleado por sesión» activado y PIN en la ficha de quien vaya a autorizar.</li>
+  </ul>
+
+  <h2 style="color:#714B67; margin-top:34px;">Limitaciones — léase antes de comprar</h2>
+
+  <div style="background:#fff6e5; border-left:4px solid #e0a800; padding:16px 18px;">
+    <p style="margin:0 0 10px;"><strong>Esto no es una medida de seguridad.</strong></p>
+    <p style="margin:0;">
+      El PIN viaja al navegador cifrado con SHA-1 sin sal, que es como lo hace
+      el propio Odoo. Quien sepa abrir la consola del navegador se lo salta en
+      un minuto. Es <strong>un freno contra descuidos y un registro para poder
+      hablarlo</strong>, no una caja fuerte. Si hace falta impedirlo de verdad,
+      la decisión tiene que tomarse en el servidor y eso es otro producto.
+    </p>
+  </div>
+
+  <div style="background:#fff6e5; border-left:4px solid #e0a800; padding:16px 18px; margin-top:14px;">
+    <p style="margin:0;">
+      <strong>La interfaz está en español.</strong> Los textos que ve el
+      camarero, los informes y la configuración están en español, sin
+      traducciones. Si tu equipo trabaja en otro idioma, este módulo todavía no
+      te sirve.
+    </p>
+  </div>
+
+  <h3 style="margin-top:26px;">Qué baja un ticket, y qué se controla</h3>
+  <p>
+    La respuesta completa a «¿qué se me escapa?». Bajar un ticket sin tocar el
+    precio ni el descuento de una línea lo hacen <strong>cinco mecanismos</strong>
+    en los módulos estándar de Odoo. Uno está cubierto; los otros cuatro quedan
+    fuera <em>a propósito</em>:
+  </p>
+  <table style="width:100%; border-collapse:collapse; margin-top:12px;">
+    <tr style="background:#f6f6f6;">
+      <th style="text-align:left; padding:10px; border:1px solid #e0e0e0;">Mecanismo</th>
+      <th style="text-align:left; padding:10px; border:1px solid #e0e0e0;">¿Controlado?</th>
+      <th style="text-align:left; padding:10px; border:1px solid #e0e0e0;">Por qué</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #e0e0e0;"><code>pos_discount</code> · botón «Descuento»</td>
+      <td style="padding:10px; border:1px solid #e0e0e0; color:#1b7a34;"><strong>Sí</strong></td>
+      <td style="padding:10px; border:1px solid #e0e0e0;">Es discrecional: un botón, y el camarero elige el momento. Lo cubre el módulo puente, que se instala solo</td>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #e0e0e0;"><code>pos_loyalty</code> · recompensas y promociones</td>
+      <td style="padding:10px; border:1px solid #e0e0e0;">No, a propósito</td>
+      <td style="padding:10px; border:1px solid #e0e0e0;">Las define un programa del backend, no el camarero, y se recalculan solas</td>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #e0e0e0;"><code>pos_loyalty</code> · monedero y tarjeta regalo</td>
+      <td style="padding:10px; border:1px solid #e0e0e0;">No, a propósito</td>
+      <td style="padding:10px; border:1px solid #e0e0e0;">Son <strong>pagos</strong>, no descuentos. Bloquearlos impediría cobrar</td>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #e0e0e0;">Reembolsos (núcleo de Odoo)</td>
+      <td style="padding:10px; border:1px solid #e0e0e0;">No, a propósito</td>
+      <td style="padding:10px; border:1px solid #e0e0e0;">Otro flujo, sobre un pedido <strong>ya cobrado</strong>, con su propio rastro</td>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #e0e0e0;"><code>pos_sale</code> · importar pedido de venta</td>
+      <td style="padding:10px; border:1px solid #e0e0e0;">No, a propósito</td>
+      <td style="padding:10px; border:1px solid #e0e0e0;">Crea líneas <strong>nuevas</strong>, que aún no han salido a cocina</td>
+    </tr>
+  </table>
+
+  <p style="margin-top:16px;">
+    Otras cosas que conviene saber: un pedido que se <strong>cancela entero</strong>
+    sin llegar a cobrarse no deja registro; el TPV funciona sin conexión, así que
+    un error ocurrido sin red no llega al servidor; y no se ha probado en
+    <strong>multicompañía</strong>.
+  </p>
+
+  <h2 style="color:#714B67; margin-top:34px;">Código, documentación y soporte</h2>
+  <p>
+    Código fuente completo, historial de versiones y documentación técnica en
+    <a href="https://github.com/sebastianeliasb/pos-line-authorization">github.com/sebastianeliasb/pos-line-authorization</a>,
+    incluida una guía de diagnóstico y el razonamiento de por qué cada control
+    está donde está.
+  </p>
+  <p>
+    Soporte: <a href="mailto:sebastian.eliasb@gmail.com">sebastian.eliasb@gmail.com</a>.
+    Desarrollo personal de Sebastián Brupbacher Elías, publicado bajo LGPL-3 y
+    entregado <strong>sin garantía de ningún tipo</strong>.
+  </p>
+
+</section>

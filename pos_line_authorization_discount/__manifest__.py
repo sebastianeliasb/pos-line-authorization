@@ -2,12 +2,14 @@
 # Copyright (C) 2026 Sebastián Brupbacher Elías
 # Licencia LGPL-3: https://www.gnu.org/licenses/lgpl-3.0
 {
-    "name": "TPV · Autorización del descuento sobre el pedido",
-    "summary": "Extiende el control de cambios al botón de descuento global "
-               "de pos_discount",
+    "name": "POS Global Discount Auth",
+    "summary": "Extends POS Line Authorization to the pos_discount whole-order "
+               "discount button. Spanish UI",
     "version": "17.0.1.0.0",
     "category": "Point of Sale",
     "author": "Sebastián Brupbacher Elías",
+    "website": "https://github.com/sebastianeliasb/pos-line-authorization",
+    "support": "sebastian.eliasb@gmail.com",
     "license": "LGPL-3",
 
     "description": """

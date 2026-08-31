@@ -10,6 +10,29 @@ detalle técnico después. Las versiones son `17.0.<mayor>.<menor>.<parche>`.
 
 ---
 
+## 17.0.8.0.1 — 2026-08-31
+
+### Añadido · Publicación
+
+Metadatos y material para la tienda de Odoo. No cambia nada del
+funcionamiento: es empaquetado.
+
+- **Repositorio público:**
+  <https://github.com/sebastianeliasb/pos-line-authorization>, LGPL-3.
+- `name` del manifiesto en inglés y dentro de los 25 caracteres que pide la
+  tienda —«POS Line Authorization»—, con `website`, `support`, `price` y
+  `currency`. **El `summary` dice que la interfaz está en español**, para que
+  nadie lo compre esperando otra cosa.
+- `static/description/icon.png` y `static/description/index.html`, con la tabla
+  de los cinco mecanismos **visible** en la propia página: es la respuesta a
+  «¿qué se me escapa?» y no puede quedar escondida.
+
+`images` se deja **fuera** del manifiesto hasta que exista la captura: un
+manifiesto que apunta a una imagen que no está es un error de manifiesto, y un
+error de manifiesto despublica todos los módulos del repositorio.
+
+---
+
 ## 17.0.8.0.0 — 2026-08-31
 
 ### Añadido · El descuento sobre el pedido entero, cubierto

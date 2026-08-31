@@ -2,13 +2,29 @@
 # Copyright (C) 2026 Sebastián Brupbacher Elías
 # Licencia LGPL-3: https://www.gnu.org/licenses/lgpl-3.0
 {
-    "name": "TPV · Autorización de cambios en líneas",
-    "summary": "Un responsable autoriza con su PIN, el camarero borra, y queda "
-               "registro de qué se borró y quién lo autorizó",
-    "version": "17.0.8.0.0",
+    # El nombre va en inglés y en 25 caracteres o menos porque son las reglas
+    # de la tienda de Odoo. La interfaz del módulo está en español: eso se dice
+    # sin rodeos en el summary y en la página de la tienda, para que nadie lo
+    # compre esperando otra cosa.
+    "name": "POS Line Authorization",
+    "summary": "Manager PIN to delete, reprice or comp an order line already "
+               "sent to the kitchen. Spanish UI",
+    "version": "17.0.8.0.1",
     "category": "Point of Sale",
     "author": "Sebastián Brupbacher Elías",
+    "website": "https://github.com/sebastianeliasb/pos-line-authorization",
+    "support": "sebastian.eliasb@gmail.com",
     "license": "LGPL-3",
+
+    "price": 19.00,
+    "currency": "EUR",
+
+    # OJO: "images" apunta a la miniatura de la tienda. Se anade CUANDO exista
+    # el fichero, no antes: un manifiesto que referencia una imagen que no
+    # esta es un error de manifiesto, y un error de manifiesto despublica
+    # TODOS los modulos del repositorio, no solo este.
+    #
+    #   "images": ["static/description/captura-bloqueo.png"],
 
     # Sin esta descripción explícita Odoo coge el README.md del módulo y lo
     # intenta renderizar como reStructuredText, lo que llena el log de avisos
