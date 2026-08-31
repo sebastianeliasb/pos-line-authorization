@@ -16,7 +16,12 @@
     "support": "sebastian.eliasb@gmail.com",
     "license": "LGPL-3",
 
-    "price": 19.00,
+    # 15 EUR. El grueso de los modulos de aprobacion en POS de la tienda esta
+    # entre 9 y 30 EUR; este queda en la mitad baja a proposito, porque es la
+    # version para Odoo 17 y Odoo 17 se queda sin soporte cuando salga la 20.
+    # Esa caducidad se dice en la pagina de la tienda, no se esconde en el
+    # precio.
+    "price": 15.00,
     "currency": "EUR",
 
     # OJO: "images" apunta a la miniatura de la tienda. Se anade CUANDO exista

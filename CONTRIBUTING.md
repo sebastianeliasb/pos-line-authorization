@@ -22,6 +22,18 @@ Dice mucho más un informe con estos cuatro datos que uno largo sin ellos:
 
 Ver `pos_line_authorization/SOPORTE.md`, que cubre los fallos más frecuentes.
 
+## Contra qué rama
+
+**Una rama por serie de Odoo: `17.0` hoy, `19.0` cuando esté. No hay `main`.**
+
+Lo exige la tienda de Odoo, que identifica la versión por el nombre de la rama
+y rechaza el repositorio si no coincide con la serie.
+
+Manda el *pull request* **contra la rama de la serie que estés tocando**. Si el
+cambio corrige un dato mal registrado o un control que no bloquea, dilo en la
+descripción: eso se retropropaga a las series vivas. Lo demás va solo a la
+serie en desarrollo.
+
 ## Si vas a mandar código
 
 Lo que se espera de un cambio aquí, por orden de importancia:

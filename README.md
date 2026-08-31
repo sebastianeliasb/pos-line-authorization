@@ -29,6 +29,17 @@ cocina.** Módulo para el Punto de Venta de **Odoo 17**, bajo licencia
 
 ---
 
+> **Esta es la versión para Odoo 17.** Odoo 17 deja de recibir soporte de Odoo
+> cuando salga la versión 20, prevista para septiembre de 2026. Habrá versión
+> para **Odoo 19**, y será una compra aparte: esta no la incluye.
+>
+> **Soporte por [incidencias de GitHub](https://github.com/sebastianeliasb/pos-line-authorization/issues)**,
+> atendidas según disponibilidad. Es un desarrollo personal, no el producto de
+> una empresa: no hay compromiso de plazo, ni instalación ni configuración
+> incluidas.
+
+---
+
 ## El problema
 
 En un TPV normal, cuando una línea ya ha salido a cocina, un camarero puede
@@ -97,8 +108,10 @@ El detalle, y el resto de casos, en el README del módulo.
 
 ```bash
 # 1. Copiar pos_line_authorization/ al addons path
-git clone https://github.com/USUARIO/pos-line-authorization.git
+git clone -b 17.0 https://github.com/sebastianeliasb/pos-line-authorization.git
 cp -r pos-line-authorization/pos_line_authorization /ruta/a/tus/addons/
+# Con pos_discount instalado, copia también el puente:
+cp -r pos-line-authorization/pos_line_authorization_discount /ruta/a/tus/addons/
 
 # 2. Reiniciar Odoo, actualizar la lista de aplicaciones e instalar el módulo
 
@@ -139,6 +152,42 @@ fuente de Odoo, y las **cuatro reglas** que salieron de equivocarse:
 - **Regla 2** · Los métodos del modelo son primitivos, no acciones del usuario.
 - **Regla 3** · Respetar el contrato de retorno de lo que se parchea.
 - **Regla 4** · Decidir falla cerrado; registrar y cobrar, abiertos.
+
+## Ramas
+
+**Una rama por serie de Odoo, y ninguna `main`.**
+
+| Rama | Serie |
+|---|---|
+| **`17.0`** | Odoo 17 · rama por defecto, la que ves ahora |
+| `19.0` | Odoo 19 · cuando esté |
+
+No es una preferencia de estilo: **la tienda de Odoo identifica la versión por
+el nombre de la rama**, y rechaza el repositorio si la rama no se llama
+exactamente como la serie. Una rama `main` o `develop` no vale, aunque dentro
+lleve el módulo correcto.
+
+Efecto secundario útil: cada serie vive en su rama y no hay que decidir qué
+soporta la rama única. Lo que sí hay que decidir es qué se retropropaga, y está
+escrito abajo.
+
+### Qué se corrige en cada rama
+
+| Tipo de cambio | ¿Llega a `17.0`? |
+|---|---|
+| **Dato mal registrado** (un importe que miente, un apunte que se pierde) | **Sí, siempre.** Es la razón de existir del módulo: un informe que miente es peor que no tenerlo |
+| **Un control que no bloquea** lo que dice bloquear | **Sí, siempre** |
+| Fallo que impide cobrar o instalar | **Sí** |
+| Funcionalidad nueva | No. Va solo a la serie en desarrollo |
+| Refactor, limpieza, mejoras de documentación | No, salvo que acompañen a una corrección |
+
+En cristiano: **a `17.0` llega lo que hace que el módulo mienta o estorbe, no
+lo que lo hace mejor.** Cada corrección retropropagada se anota en el CHANGELOG
+de las dos ramas.
+
+Un módulo publicado y luego abandonado hace más daño que uno no publicado, así
+que `17.0` se mantiene mientras Odoo 17 tenga soporte —hasta la salida de Odoo
+20—. Después queda como está, y eso se dirá aquí sin adornos.
 
 ## Documentación
 

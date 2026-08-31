@@ -21,6 +21,17 @@ registro en el backend.
 
 ---
 
+> **Esta es la versión para Odoo 17.** Odoo 17 deja de recibir soporte de Odoo
+> cuando salga la versión 20, prevista para septiembre de 2026. Habrá versión
+> para **Odoo 19**, y será una compra aparte: esta no la incluye.
+>
+> **Soporte por [incidencias de GitHub](https://github.com/sebastianeliasb/pos-line-authorization/issues)**,
+> atendidas según disponibilidad. Es un desarrollo personal, no el producto de
+> una empresa: no hay compromiso de plazo, ni instalación ni configuración
+> incluidas.
+
+---
+
 ## ⚠ Lo primero: esto no es una medida de seguridad
 
 **Es un freno contra descuidos y un registro de lo que pasó.** Nada más.
