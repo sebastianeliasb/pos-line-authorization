@@ -10,6 +10,39 @@ detalle técnico después. Las versiones son `17.0.<mayor>.<menor>.<parche>`.
 
 ---
 
+## 17.0.8.0.2 — 2026-08-31
+
+### Cambiado · Precio, alcance del soporte y estructura de ramas
+
+Nada del funcionamiento. Es la versión que se sube a la tienda.
+
+- **Precio: 15 EUR.** El grueso de los módulos de aprobación en POS de la
+  tienda está entre 9 y 30; este queda en la mitad baja **a propósito**, porque
+  Odoo 17 se queda sin soporte cuando salga la 20.
+- Esa caducidad se dice **arriba del todo** —en la página de la tienda y en los
+  dos README—, no se esconde en el precio. Y con ella, que la versión para
+  Odoo 19 será una compra aparte.
+- **Soporte por incidencias de GitHub**, atendidas según disponibilidad. Se
+  dice explícitamente que no hay compromiso de plazo, ni instalación ni
+  configuración incluidas: no se promete lo que no se va a dar. Y por qué se
+  eligió LGPL-3 y no una licencia cerrada — si esto deja de mantenerse, quien
+  lo compró se queda con el código.
+
+### Cambiado · Una rama por serie de Odoo
+
+La rama pasa de `main` a **`17.0`**, y `main` desaparece. **La tienda de Odoo
+identifica la versión por el nombre de la rama** y rechaza el repositorio si no
+coincide con la serie.
+
+Documentado en el README y en CONTRIBUTING, junto con qué se retropropaga a las
+series vivas: los datos mal registrados y los controles que no bloquean, sí;
+la funcionalidad nueva, no.
+
+Las etiquetas `v17.0.8.0.0` y `v17.0.8.0.1` y sus releases siguen accesibles: el
+histórico entero cuelga de `17.0`.
+
+---
+
 ## 17.0.8.0.1 — 2026-08-31
 
 ### Añadido · Publicación

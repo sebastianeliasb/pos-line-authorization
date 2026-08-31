@@ -9,7 +9,7 @@
     "name": "POS Line Authorization",
     "summary": "Manager PIN to delete, reprice or comp an order line already "
                "sent to the kitchen. Spanish UI",
-    "version": "17.0.8.0.1",
+    "version": "17.0.8.0.2",
     "category": "Point of Sale",
     "author": "Sebastián Brupbacher Elías",
     "website": "https://github.com/sebastianeliasb/pos-line-authorization",

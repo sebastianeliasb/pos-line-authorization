@@ -6,7 +6,7 @@ cocina.** Módulo para el Punto de Venta de **Odoo 17**, bajo licencia
 
 [![Odoo 17.0](https://img.shields.io/badge/Odoo-17.0-714B67.svg)](https://www.odoo.com)
 [![Licencia: LGPL-3](https://img.shields.io/badge/licencia-LGPL--3-blue.svg)](LICENSE)
-[![Versión](https://img.shields.io/badge/versión-17.0.8.0.1-informational.svg)](pos_line_authorization/CHANGELOG.md)
+[![Versión](https://img.shields.io/badge/versión-17.0.8.0.2-informational.svg)](pos_line_authorization/CHANGELOG.md)
 
 <!--
   CAPTURA DE PORTADA. Para ponerla:
